@@ -1,6 +1,6 @@
 ﻿{
-  "name": "P4 Traffic Light - LEFT Slave (12.19红绿灯按键逻辑优化版1.1)",
-  "version": "12.19-key-logic-opt-1.1",
+  "name": "P4 Traffic Light - LEFT Slave (12.19红绿灯按键逻辑优化版1.2)",
+  "version": "12.19-key-logic-opt-1.2",
   "new_install_prompt_erase": true,
   "builds": [
     {

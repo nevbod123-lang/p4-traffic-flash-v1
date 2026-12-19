@@ -1,23 +1,13 @@
-# P4 红绿灯 · 12.19红绿灯按键逻辑优化版1.1 · 在线烧录
+﻿# P4 红绿灯 · 12.19红绿灯按键逻辑优化版1.2 · 在线烧录
 
-用浏览器给 ESP32-S3（微雪 S3-RGB-Matrix / P4）刷 **12.19红绿灯按键逻辑优化版1.1** 固件。
+用浏览器给 ESP32-S3（微雪 S3-RGB-Matrix / P4）刷 **12.19红绿灯按键逻辑优化版1.2** 固件。
 
-- 固件标注：★ **12.19红绿灯按键逻辑优化版1.1**
-- 源码备份：`backup/版本二/`
-- 右灯 = 主控（热点 `P4-Traffic` / `12345678`）
-- 左灯 = 从机
+- 固件标注：★ **12.19红绿灯按键逻辑优化版1.2**
+- 源码备份：`backup/版本三/`
+- 在线页：https://nevbod123-lang.github.io/p4-traffic-flash-v1/
+- 原始版本烧录页：https://nevbod123-lang.github.io/p4-traffic-flash/
 
-与「原始版本」烧录页分开，互不影响。
+## 用法
 
-## 在线地址
+Chrome / Edge 打开页面 → 选左机或右机 → 连接串口烧录。一次一块板。
 
-https://nevbod123-lang.github.io/p4-traffic-flash-v1/
-
-## 本地测试
-
-```bash
-cd flash_web_v1
-python -m http.server 8081
-```
-
-浏览器打开 `http://localhost:8081`。
