@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="P4 红绿灯 版本一 · ESP32-S3 网页烧录" />
+  <title>P4 红绿灯 · 版本一 · 在线烧录</title>
+  <script
+    type="module"
+    src="https://unpkg.com/esp-web-tools@10.1.0/dist/web/install-button.js?module"
+  ></script>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --card: #1a222c;
+      --line: #35434d;
+      --text: #f4f1e9;
+      --muted: #9aa8b3;
+      --accent: #dfba82;
+      --ok: #3dce8a;
+      --warn: #e07a5f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(1200px 600px at 20% -10%, #243040 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      letter-spacing: 0.02em;
+    }
+    .ver {
+      color: var(--accent);
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 18px 16px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+    }
+    .card ol, .card ul {
+      margin: 0;
+      padding-left: 1.2em;
+      color: var(--muted);
+    }
+    .card li { margin: 6px 0; }
+    .row {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 640px) {
+      .row { grid-template-columns: 1fr 1fr; }
+    }
+    .flash-box {
+      background: #121920;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .flash-box .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: #182129;
+      background: var(--accent);
+      border-radius: 999px;
+      padding: 2px 10px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .flash-box h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+    .flash-box p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .warn { color: var(--warn); font-size: 0.9rem; }
+    .ok { color: var(--ok); }
+    .foot {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    code {
+      background: #0c1015;
+      border: 1px solid #2a3640;
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 0.88em;
+    }
+    esp-web-install-button { display: block; }
+    esp-web-install-button button {
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(180deg, #efd0a0, var(--accent));
+      color: #1a140c;
+    }
+    .unsupported {
+      display: none;
+      margin-top: 10px;
+      color: var(--warn);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>P4 红绿灯 · 在线烧录</h1>
+    <div class="ver">固件版本：2026.12.19-version-1 · ★ 版本一</div>
+
+    <section class="card">
+      <h2>使用前看这 4 步</h2>
+      <ol>
+        <li>用 <b>Chrome 或 Edge</b> 打开本页（苹果电脑也一样）。</li>
+        <li>用 <b>能传数据的 USB 线</b> 接灯板；一次只插 <b>一块</b>。</li>
+        <li>先刷右侧主控，再刷左侧从机；点按钮 → 选串口 → 按提示烧录。</li>
+        <li>烧完后手机连 <code>P4-Traffic</code> / <code>12345678</code>，打开
+          <code>http://192.168.4.1</code> 并<strong>强制刷新</strong>。</li>
+      </ol>
+      <p class="warn" style="margin:12px 0 0">千万别刷反：右灯 = 主控，左灯 = 从机。</p>
+    </section>
+
+    <div class="row">
+      <section class="flash-box">
+        <span class="tag">第 1 步</span>
+        <h3>右侧主控</h3>
+        <p>开热点 <code>P4-Traffic</code> 的那一块。密码 <code>12345678</code>。</p>
+        <esp-web-install-button manifest="./master/manifest.json">
+          <button slot="activate">烧录 · 右侧主控</button>
+          <span slot="unsupported" class="unsupported" style="display:block">
+            当前浏览器不支持网页烧录。请改用 Chrome / Edge，并通过本站 HTTPS 打开。
+          </span>
+        </esp-web-install-button>
+      </section>
+
+      <section class="flash-box">
+        <span class="tag">第 2 步</span>
+        <h3>左侧从机</h3>
+        <p>另一块灯板。烧完会跟主控联动。</p>
+        <esp-web-install-button manifest="./slave/manifest.json">
+          <button slot="activate">烧录 · 左侧从机</button>
+          <span slot="unsupported" class="unsupported" style="display:block">
+            当前浏览器不支持网页烧录。请改用 Chrome / Edge，并通过本站 HTTPS 打开。
+          </span>
+        </esp-web-install-button>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>烧完自检</h2>
+      <ol>
+        <li>右灯热点能搜到 <code>P4-Traffic</code></li>
+        <li>手机打开控制页，点左右开始 → START 能跑</li>
+        <li>左灯会跟着亮（从机已连上）</li>
+      </ol>
+      <p class="ok" style="margin:12px 0 0">本页刷的是「版本一」。原始版本烧录页请用另一套链接。</p>
+    </section>
+
+    <p class="foot">板型：ESP32-S3 · 需 Web Serial（Chrome / Edge）· 一次一块板 · ★ 版本一</p>
+  </main>
+  <script>
+    if (location.protocol === 'file:') {
+      document.querySelectorAll('.unsupported').forEach(function (el) {
+        el.style.display = 'block';
+        el.textContent = '请不要直接双击打开本文件。请用浏览器打开本站的在线地址（HTTPS）。';
+      });
+    }
+  </script>
+</body>
+</html>
